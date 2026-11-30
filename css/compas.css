@@ -1,0 +1,313 @@
+/*
+============================================================================
+PROJECTE: compas (Step Quiz, vanilla JS)
+FITXER: css/compas.css
+ROL: Estils de Regle i compàs (index.html): capçalera, llista de reptes,
+     tauler, eines, missatges i botons. Mòbil (390 px) sense desplaçament
+     horitzontal; mode fosc amb les variables de css/tokens.css.
+DEPENDÈNCIES: css/tokens.css (es carrega abans).
+============================================================================
+*/
+* {
+    box-sizing: border-box;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    padding: 12px 16px 24px;
+    font-family: var(--lletra);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--fons);
+}
+button {
+    font: inherit;
+}
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+[hidden] {
+    display: none !important;
+}
+:focus-visible {
+    outline: 3px solid var(--t-triat);
+    outline-offset: 2px;
+}
+
+/* ── Capçalera ─────────────────────────────────────────────────────────── */
+.capcalera {
+    max-width: 1100px;
+    margin: 0 auto 8px;
+}
+.capcalera h1 {
+    margin: 0;
+    font-size: 1.5em;
+    color: var(--primari-fosc);
+}
+.lema {
+    margin: 2px 0 0;
+    color: var(--text-suau);
+}
+
+/* ── Reptes ────────────────────────────────────────────────────────────── */
+.reptes {
+    max-width: 1100px;
+    margin: 0 auto 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.repte {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--vora-panell);
+    border-radius: 999px;
+    background: var(--panell);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+.repte.fet {
+    border-color: var(--be);
+    color: var(--be);
+}
+.repte.actual {
+    background: var(--primari);
+    border-color: var(--primari);
+    color: var(--panell);
+}
+.repte:disabled {
+    cursor: not-allowed;
+    color: var(--text-suau);
+    background: var(--fons);
+}
+
+/* ── Disposició ────────────────────────────────────────────────────────── */
+.principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: start;
+}
+@media (max-width: 760px) {
+    .principal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.zona-tauler,
+.zona-panell {
+    background: var(--panell);
+    border: 1px solid var(--vora-panell);
+    border-radius: var(--radi);
+    box-shadow: var(--ombra);
+}
+.zona-tauler {
+    padding: 6px;
+}
+.zona-panell {
+    padding: 12px 14px;
+}
+.zona-panell h2 {
+    margin: 0 0 6px;
+    font-size: 1.2em;
+}
+.enunciat {
+    margin: 0 0 10px;
+}
+
+/* ── Tauler ────────────────────────────────────────────────────────────── */
+.tauler {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: crosshair;
+}
+.t-fons {
+    fill: var(--t-fons);
+}
+.corba {
+    fill: none;
+    stroke-width: 1.6px;
+}
+.corba.donada {
+    stroke: var(--t-donat);
+    stroke-width: 2.4px;
+}
+.corba.alumne {
+    stroke: var(--t-alumne);
+}
+.corba.triat {
+    stroke: var(--t-triat);
+    stroke-width: 3px;
+}
+.corba[tabindex]:focus-visible {
+    outline: none;
+    stroke: var(--t-triat);
+    stroke-width: 4px;
+}
+.previ {
+    fill: none;
+    stroke: var(--t-previ);
+    stroke-width: 1.4px;
+    stroke-dasharray: 6 4;
+}
+.ressalt {
+    fill: none;
+    stroke: var(--t-ressalt);
+    stroke-width: 4px;
+}
+.ressalt-punt {
+    fill: none;
+    stroke: var(--t-ressalt);
+    stroke-width: 0.07;
+}
+.punt {
+    cursor: pointer;
+}
+.punt .focus {
+    fill: transparent;
+}
+.punt .nucli {
+    stroke: none;
+}
+.punt:focus {
+    outline: none;
+}
+.punt:focus-visible {
+    stroke: var(--t-triat);
+    stroke-width: 0.06;
+}
+.punt.donat .nucli {
+    fill: var(--t-donat);
+}
+.punt.alumne .nucli {
+    fill: var(--t-alumne);
+}
+.punt.tall .nucli {
+    fill: var(--t-tall);
+}
+.punt.triat .nucli {
+    fill: var(--t-triat);
+}
+.punt.triat {
+    stroke: var(--t-triat);
+    stroke-width: 0.04;
+}
+.punt.es-mou {
+    cursor: grab;
+}
+.punt.es-mou .nucli {
+    stroke: var(--t-triat);
+    stroke-width: 0.04;
+}
+.etiqueta {
+    fill: var(--t-donat);
+    font-weight: 700;
+    font-family: var(--lletra);
+}
+
+/* ── Eines ─────────────────────────────────────────────────────────────── */
+.eines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.eina {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid var(--vora-panell);
+    border-radius: 8px;
+    background: var(--panell);
+    color: var(--text);
+    cursor: pointer;
+}
+.eina[aria-pressed='true'] {
+    border-color: var(--primari);
+    background: var(--primari-clar);
+    color: var(--primari-fosc);
+    font-weight: 700;
+}
+.pas {
+    margin: 4px 0 8px;
+    color: var(--text-suau);
+    min-height: 1.45em;
+}
+
+/* ── Missatges ─────────────────────────────────────────────────────────── */
+.feedback:empty {
+    display: none;
+}
+.feedback {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.feedback.be {
+    background: var(--be-fons);
+    color: var(--be);
+    font-weight: 600;
+}
+.feedback.info {
+    background: var(--info-fons);
+    color: var(--info);
+}
+.feedback.error {
+    background: var(--error-fons);
+    color: var(--error);
+}
+.text-pista {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-left: 4px solid var(--primari);
+    background: var(--fons);
+}
+
+/* ── Botons ────────────────────────────────────────────────────────────── */
+.accions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.accions button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid var(--primari);
+    border-radius: 8px;
+    background: var(--panell);
+    color: var(--primari-fosc);
+    font-weight: 600;
+    cursor: pointer;
+}
+.accions button:disabled {
+    border-color: var(--vora-panell);
+    color: var(--text-suau);
+    cursor: not-allowed;
+}
+.accions .primari {
+    background: var(--primari);
+    color: var(--panell);
+}
+
+/* ── Peu ───────────────────────────────────────────────────────────────── */
+.peu {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    color: var(--text-suau);
+    font-size: 0.85em;
+}
