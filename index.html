@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regle i compàs · Step Quiz</title>
+    <meta name="description" content="Reptes de construccions amb regle i compàs: mediatriu, bisectriu, perpendiculars, polígons regulars i tangents.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css?v=eaa8f64e">
+    <link rel="stylesheet" href="css/compas.css?v=07cdf810">
+</head>
+<body>
+    <header class="capcalera">
+        <h1>Regle i compàs</h1>
+        <p class="lema">Construeix-ho només amb un regle sense marques i un compàs.</p>
+    </header>
+
+    <nav id="reptes" class="reptes" aria-label="Reptes"></nav>
+
+    <main class="principal">
+        <section class="zona-tauler" aria-label="Tauler de construcció">
+            <svg id="tauler" class="tauler" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Construcció"></svg>
+            <div id="anunci" class="sr" aria-live="polite"></div>
+        </section>
+
+        <section class="zona-panell" aria-labelledby="titol-repte">
+            <h2 id="titol-repte">Repte</h2>
+            <p id="enunciat" class="enunciat"></p>
+            <div id="eines" class="eines" role="group" aria-label="Eines"></div>
+            <p id="pas" class="pas"></p>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <p id="text-pista" class="text-pista" hidden></p>
+            <div class="accions">
+                <button type="button" id="desfes">Desfés</button>
+                <button type="button" id="esborra">Torna a començar</button>
+                <button type="button" id="pista" aria-expanded="false" aria-controls="text-pista">Pista</button>
+                <button type="button" id="seguent" class="primari" hidden>Repte següent</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="peu">
+        <p>Material de Step Quiz · contingut CC BY-NC-SA 4.0, codi MIT. Funciona sense connexió: no s’envia res enlloc.</p>
+    </footer>
+
+    <script src="js/motor/geo-motor.js?v=e6545b61"></script>
+    <script src="js/motor/construccio.js?v=d7e70eef"></script>
+    <script src="js/motor/verifica.js?v=6829805c"></script>
+    <script src="js/motor/reptes.js?v=1a572e67"></script>
+    <script src="js/ui/textos.js?v=2145fc6e"></script>
+    <script src="js/ui/tauler.js?v=d69f9739"></script>
+    <script src="js/ui/app.js?v=e56fba06"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Només el codi: els HTML, els Markdown i els fitxers de dades queden com estan
+*.html
+*.md
+*.svg
+_headers
+_uploads/
+*.json
+# Fitxers comuns (step-quiz-commons): no es reformaten aquí
+js/motor/geo-motor.js
