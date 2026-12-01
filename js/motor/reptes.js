@@ -12,6 +12,8 @@
  *   eines: les eines fetes que hi pot fer servir, si ja les té (les bàsiques
  *          —punt, segment, recta, compàs— hi són sempre).
  *   obre: les eines que guanya quan fa el repte.
+ *   ggcat: el repte de Ggcat (ggcat.step-quiz.net) amb el mateix tema, si n'hi ha
+ *          (allà es fa amb les eines fetes de GeoGebra; aquí, només amb regle i compàs).
  *   Cada repte fet obre el següent; el primer és obert des del principi.
  * ARQUITECTURA: Pur, sense DOM. Script clàssic amb exportació dual.
  * DEPENDÈNCIES: cap
@@ -38,6 +40,7 @@
     var LLISTA = [
         {
             id: 'E1',
+            ggcat: '1a',
             donats: [P('A', 4.2, 3.2), P('B', 7.8, 3.4), { id: 's1', tipus: 'segment', args: ['A', 'B'] }],
             objectiu: function (g, V) {
                 var M = mig(V, g.A, g.B),
@@ -49,6 +52,7 @@
         },
         {
             id: 'E2',
+            ggcat: '5a',
             donats: [P('A', 3.4, 3.6), P('B', 8.4, 5.0), { id: 's1', tipus: 'segment', args: ['A', 'B'] }],
             objectiu: function (g, V) {
                 var M = mig(V, g.A, g.B);
@@ -59,6 +63,7 @@
         },
         {
             id: 'E3',
+            ggcat: '7a',
             donats: [
                 P('A', 1.5, 3.0),
                 P('B', 10.5, 4.0),
@@ -73,6 +78,7 @@
         },
         {
             id: 'E4',
+            ggcat: '7a',
             donats: [
                 P('A', 1.5, 3.0),
                 P('B', 10.5, 3.6),
@@ -87,6 +93,7 @@
         },
         {
             id: 'E5',
+            ggcat: '6a',
             donats: [
                 P('O', 2.4, 2.0),
                 P('A', 9.6, 2.8),
@@ -130,6 +137,7 @@
         },
         {
             id: 'E8',
+            ggcat: '4b',
             donats: [P('O', 6.0, 4.5), P('A', 8.6, 4.6), { id: 'c1', tipus: 'circumferencia', args: ['O', 'A'] }],
             objectiu: function (g, V) {
                 var alt = [];
@@ -141,6 +149,7 @@
         },
         {
             id: 'E9',
+            ggcat: '3c',
             donats: [
                 P('A', 3.0, 2.2),
                 P('B', 9.0, 2.6),
@@ -177,6 +186,7 @@
         },
         {
             id: 'E11',
+            ggcat: '5c',
             donats: [
                 P('O', 3.6, 4.4),
                 P('A', 5.8, 4.6),

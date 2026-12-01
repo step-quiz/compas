@@ -36,6 +36,18 @@ E1 és obert des del principi i cada repte fet obre el següent. Un repte mai no
 
 **El veredicte.** Quan la construcció fa el que demana el repte, surt «Fet!», la frase que diu per què, i el que fa l'objectiu es marca en verd; mai punts, comptes de passos ni toleràncies. Per decidir-ho, `js/motor/verifica.js` mira la construcció tal com és i també amb els punts donats moguts a 4 posicions més (sempre les mateixes): si només encaixa a la posició d'ara (un punt posat a ull just on toca), diu que es desfà en moure els punts i que cal construir-ho.
 
+**Ggcat.** Set temes coincideixen amb reptes de [Ggcat](https://ggcat.step-quiz.net) (el curs de GeoGebra). Allà es fan amb les eines fetes de GeoGebra (Mediatriu, Bisectriu, Polígon regular…); aquí, només amb regle i compàs, i cada eina feta s'ha de guanyar. Cada repte d'aquests porta un enllaç al de Ggcat, i Ggcat hi enllaça amb `compas.step-quiz.net/#E2` (l'adreça amb `#` i l'id obre aquell repte si ja és obert):
+
+| Regle i compàs | Ggcat |
+|---|---|
+| E1 | 1A |
+| E2 | 5A |
+| E3, E4 | 7A |
+| E5 | 6A |
+| E8 | 4B |
+| E9 | 3C |
+| E11 | 5C |
+
 **Desar.** Els reptes fets i la construcció de cada repte es desen en aquest navegador (`localStorage`, no surt de l'ordinador): `compas:v1:fets`, `compas:v1:obres` i `compas:v1:actual`.
 
 ## Fitxers

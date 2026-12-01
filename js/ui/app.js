@@ -139,6 +139,12 @@
         pintaEines();
         $('titol-repte').textContent = R.LLISTA.indexOf(rep) + 1 + '. ' + T.reptes[rep.id].nom;
         $('enunciat').textContent = T.reptes[rep.id].enunciat;
+        var a = $('enllac-ggcat');
+        $('ggcat').hidden = !rep.ggcat;
+        if (rep.ggcat) {
+            a.href = a.getAttribute('data-base') + rep.ggcat + '.html';
+            a.textContent = T.missatges.ggcat(rep.ggcat.toUpperCase());
+        }
         comprova(true);
         pinta();
     }
@@ -528,7 +534,16 @@
                 pinta();
             }
         });
+        // compas.step-quiz.net/#E2 obre el repte E2 (hi enllaça Ggcat), si ja és obert
+        var demanat = /^#(E\d{1,2})$/.exec(location.hash || '');
         var actual = llegeix(CLAU.actual);
+        if (demanat && R.troba(demanat[1])) {
+            if (R.obert(demanat[1], S.fets)) actual = demanat[1];
+            else
+                setTimeout(function () {
+                    avis(T.missatges.tancat, 'info');
+                }, 0);
+        }
         carrega(typeof actual === 'string' ? actual : 'E1');
     }
 
