@@ -54,25 +54,28 @@
             E2: {
                 nom: 'Mediatriu i punt mig',
                 enunciat:
-                    'Construeix la mediatriu del segment AB: la recta dels punts que són a la mateixa distància de A i de B.',
+                    'Construeix només amb regle i compàs la mediatriu del segment AB: la recta dels punts que són a la mateixa distància de A i de B.',
                 pista: 'Fes dues circumferències iguals, una amb centre A i l’altra amb centre B. Els dos punts on es tallen són a la mateixa distància de A i de B.',
                 fet: 'Fet! La mediatriu talla el segment AB just pel seu punt mig.',
             },
             E3: {
                 nom: 'Perpendicular per un punt de la recta',
-                enunciat: 'Construeix la recta perpendicular a la recta AB que passa pel punt P.',
+                enunciat:
+                    'Construeix només amb regle i compàs la recta perpendicular a la recta AB que passa pel punt P.',
                 pista: 'Busca dos punts de la recta que siguin a la mateixa distància de P: P en serà el punt mig.',
                 fet: 'Fet! La perpendicular és la mediatriu de dos punts de la recta que són igual de lluny de P.',
             },
             E4: {
                 nom: 'Perpendicular des d’un punt de fora',
-                enunciat: 'Construeix la recta perpendicular a la recta AB que passa pel punt P, que no és a la recta.',
+                enunciat:
+                    'Construeix només amb regle i compàs la recta perpendicular a la recta AB que passa pel punt P, que no és a la recta.',
                 pista: 'Una circumferència amb centre P talla la recta en dos punts. Quina recta és a la mateixa distància de tots dos?',
                 fet: 'Fet! La perpendicular per P és la mediatriu dels dos punts on un cercle de centre P talla la recta.',
             },
             E5: {
                 nom: 'Bisectriu',
-                enunciat: 'Construeix la bisectriu de l’angle AOB: la recta que el parteix en dos angles iguals.',
+                enunciat:
+                    'Construeix només amb regle i compàs la bisectriu de l’angle AOB: la recta que el parteix en dos angles iguals.',
                 pista: 'Marca dos punts a la mateixa distància de O, un a cada costat de l’angle. On són els punts que són igual de lluny de tots dos?',
                 fet: 'Fet! La bisectriu és l’eix de simetria de l’angle: cada punt seu és igual de lluny dels dos costats.',
             },
@@ -134,6 +137,9 @@
             massaGran: 'La construcció ja és molt gran. Desfés alguns passos o torna a començar.',
             segur: 'Torna-hi a clicar per esborrar-ho tot.',
             tancat: 'Primer fes el repte anterior.',
+            ggcat: function (repte) {
+                return 'El mateix tema, amb les eines fetes de GeoGebra: Repte ' + repte + ' de Ggcat';
+            },
             totFet: 'Has fet tots els reptes. Pots tornar a qualsevol i moure els punts per veure que la construcció aguanta.',
         },
 

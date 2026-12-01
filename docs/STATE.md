@@ -16,6 +16,11 @@ Agent memory. English. Update on every change.
   reload restores, 390 px no horizontal scroll, dark mode, zero console errors. axe audit
   (`step-quiz-commons/eines/auditoria-a11y.mjs`, light + dark): no issues.
 
+## 2026-12-01 — Ggcat
+- The user noticed overlap with `step-quiz/ggcat` (GeoGebra course): 7 topics coincide. Decision: keep both and make
+  them complementary (Ggcat = ready-made GeoGebra tools; compas = only ruler and compass, built tools earned). Links both
+  ways; E2–E5 statements now say «només amb regle i compàs»; `#E<n>` deep links.
+
 ## Decisions
 - Collapsing compass only (circle centre + through point), like Euclid; no distance-transfer tool.
 - Lines match by carrier (a segment lying on the bisector counts).

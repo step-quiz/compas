@@ -320,6 +320,19 @@ suite('3. Construcció');
 
 suite('4. Reptes: eines i cadena');
 {
+    const ambGgcat = R.LLISTA.filter(r => r.ggcat);
+    ok(
+        'els enllaços a Ggcat tenen la forma tema + nivell (5a)',
+        ambGgcat.every(r => /^\d{1,2}[abc]$/.test(r.ggcat))
+    );
+    eq('8 reptes enllacen a Ggcat', ambGgcat.map(r => r.id).join(' '), 'E1 E2 E3 E4 E5 E8 E9 E11');
+    const readme = require('fs').readFileSync(require('path').join(__dirname, '..', 'README.md'), 'utf8');
+    ok(
+        'el README diu el repte de Ggcat de cada un',
+        ambGgcat.every(r =>
+            new RegExp('^\\| [^|]*\\b' + r.id + '\\b[^|]*\\| ' + r.ggcat.toUpperCase() + ' \\|$', 'm').test(readme)
+        )
+    );
     eq('al principi només hi ha les eines bàsiques', R.eines('E9', []).join(' '), 'punt segment recta compas');
     eq('E1 és obert; E2 no', [R.obert('E1', []), R.obert('E2', [])].join(' '), 'true false');
     eq('E2 s’obre quan E1 és fet', R.obert('E2', ['E1']), true);

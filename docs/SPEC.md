@@ -21,6 +21,11 @@ without embedding Polypad). Ruler-and-compass construction challenges for ESO st
 | `js/ui/tauler.js` | SVG view, viewBox in cm (12 × 9), model group flipped to y-up; labels outside the flipped group. Pointer: tap (< 10 px movement), drag (only when `cb.comenca` accepts), hover preview (mouse). Keyboard: points always focusable (`role=button`), curves focusable only when the current tool expects a line; Enter/Space selects, arrows move (tool Mou; Shift = 0.5 cm). |
 | `js/ui/app.js` | Controller. Tool inputs: `punt ['lloc']`, `segment/recta/compas/mediatriu/mig ['P','P']`, `perpendicular/parallela ['L','P']`, `bisectriu ['P','P','P']` (side point, vertex, side point). A tapped P that is not an existing point creates `punt-sobre` (on a curve) or a free `punt` (rounded to 0.01). Duplicate objects are refused. Undo = stack of object counts (fallback after reload: last non-intersection object). «Torna a començar» needs two clicks. Esc cancels a half-done tool. Storage `compas:v1:fets`, `compas:v1:obres`, `compas:v1:actual` (try/catch, validated). |
 
+## Ggcat links
+`ggcat` field in `js/motor/reptes.js` = the Ggcat challenge with the same topic (E1 1a, E2 5a, E3/E4 7a, E5 6a, E8 4b,
+E9 3c, E11 5c). The URL base is in `index.html` (`#enllac-ggcat[data-base]`: no URL literal in JS). `#E<n>` in the address
+opens that challenge if it is open (Ggcat links here); otherwise the "previous challenge first" message.
+
 ## Challenges
 | Id | Givens | Target (alternatives) | Built tools allowed | Earns |
 |---|---|---|---|---|
